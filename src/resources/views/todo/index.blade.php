@@ -1,4 +1,4 @@
-<!doctype html>
+<!-- <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
   <meta charset="utf-8">
@@ -25,11 +25,13 @@
       </div>
     </nav>
     <main class="py-4">
-      <div class="container">
+      <div class="container"> -->
+      @extends('layouts.base')
+      @section('content')
         <div class="row justify-content-center">
           <div class="col-md-8">
             <p class="text-left">
-              <a class="btn btn-success" href="http://localhost:8080/todo/create">ToDoを追加</a>
+              <a class="btn btn-success" href="{{ route('todo.create') }}">ToDoを追加</a>
             </p>
             <div class="card">
               <div class="card-header">
@@ -45,9 +47,10 @@
             </div>
           </div>
         </div>
-      </div>
+      @endsection
+      <!-- </div>
     </main>
   </div>
 </body>
-</html>
+</html> -->
 <!-- ここまで --
