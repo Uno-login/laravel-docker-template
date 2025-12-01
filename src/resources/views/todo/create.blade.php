@@ -7,8 +7,6 @@
               <div class="card-body">
                 <form method="POST" action="{{ route('todo.store') }}">
                   @csrf
-                  <input type="hidden" name="_token" value="krax7ABKbMyJN6OEouuhoi6WwUTfpJJusbg09llt">
-                  <input type="hidden" name="_token" value="LZbo3MlrlFzHjmYHYiKw1Q9rxSpFvfB9LYZMWhPE">
                   <div class="form-group row">
                     <label for="name" class="col-md-4 col-form-label text-md-right">ToDo入力</label>
                     <div class="col-md-6">
