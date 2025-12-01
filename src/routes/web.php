@@ -15,8 +15,9 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/todo', function () {
+Route::get('/todo', 'TodoController@index');
+function () {
     echo 'Hello World!';
-});
+};
 
 
