@@ -16,4 +16,11 @@ class TodoController extends Controller
 
         return view('todo.index',['todos' => $todos]);
     }
+
+    public function create()
+    {
+        // TODO: 第1引数を指定
+        return view('todo.create');
+    }
+
 }
