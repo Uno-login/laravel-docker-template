@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Todo;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\TodoRequest;
 
 class TodoController extends Controller
 
@@ -28,17 +28,6 @@ class TodoController extends Controller
         return view('todo.create');
     }
 
-    public function store(Request $request)
-    {
-        $inputs = $request->all();
-
-        $this->todo->fill($inputs);
-        $this->todo->save();
-
-        return redirect()->route('todo.index');
-
-    }
-
     public function show($id)
     {
         $todo = $this->todo->find($id);
@@ -51,12 +40,20 @@ class TodoController extends Controller
         return view('todo.edit', ['todo' => $todo]);
     }
 
-    public function update(Request $request, $id)
+        public function store(TodoRequest $request)
+    {
+        $inputs = $request->all();
+        $this->todo->fill($inputs);
+        $this->todo->save();
+        return redirect()->route('todo.index');
+
+    }
+
+    public function update(TodoRequest $request, $id)
     {
         $inputs =$request->all();
         $todo = $this->todo->find($id);
         $todo->fill($inputs)->save();
-        
         return redirect()->route('todo.show', $todo->id);
     }
 }
