@@ -14,7 +14,7 @@ class TodoController extends Controller
         $todo = new Todo();
         $todos = $todo->all();
 
-        return view('todo.index',['todos' => $todos]);
+        return view('todo.index',['tod' => $todos]);
     }
 
     public function create()
@@ -24,7 +24,7 @@ class TodoController extends Controller
 
     public function store(Request $request)
     {
-         $inputs = $request->all();
+        $inputs = $request->all();
 
         $todo = new Todo();
         $todo->fill($inputs);
@@ -32,5 +32,13 @@ class TodoController extends Controller
 
         return redirect()->route('todo.index');
 
+    }
+
+    public function show($id)
+    {
+        $model = new Todo();
+        $todo = $model->find($id);
+        
+        return view('todo.show', ['todo' => $todo]);
     }
 }
